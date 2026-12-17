@@ -5,19 +5,16 @@ public:
 
         sort(strs.begin(),strs.end());
         int n = strs.size();
-        string res = strs[0];
+        string first = strs[0];
+        string last = strs[n-1];
+        int minLen = min(first.length(),last.length());
 
-        for(int i=1;i<n;i++){
-            for(int j=0;j<res.length();j++){
-                if(res[j]!=strs[i][j]){
-                    res = res.substr(0,j);
-                    break;
-                }
-                if(res.length()==0) return "";
-
+        for(int i=0;i<minLen;i++){
+            if(first[i]!=last[i]){
+                return first.substr(0,i);
             }
         }
 
-        return res;
+        return first;
     }
 };
