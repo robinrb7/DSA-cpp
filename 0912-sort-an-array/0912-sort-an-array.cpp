@@ -2,27 +2,23 @@ class Solution {
 private:
 
     void mergeSort(vector<int>& nums, int low, int mid, int high){
-        vector<int> arr1,arr2;
-
-        for(int i=low;i<=mid;i++) arr1.push_back(nums[i]);
-        for(int i=mid+1;i<=high;i++) arr2.push_back(nums[i]);
-
-        int i=0,j=0;
+    
+        int i=low,j=mid+1;
         vector<int> res;
-        while(i<mid-low+1 && j<high-mid){
-            if(arr1[i]<=arr2[j]){
-                res.push_back(arr1[i]);
+        while(i<=mid && j<=high){
+            if(nums[i]<=nums[j]){
+                res.push_back(nums[i]);
                 i++;
             } 
 
             else{
-                res.push_back(arr2[j]);
+                res.push_back(nums[j]);
                 j++;
             }
         }
 
-        while(i<mid-low+1) res.push_back(arr1[i++]);
-        while(j<high-mid) res.push_back(arr2[j++]);
+        while(i<=mid) res.push_back(nums[i++]);
+        while(j<=high) res.push_back(nums[j++]);
 
         for(int i=low;i<=high;i++) nums[i] = res[i-low];
     }
