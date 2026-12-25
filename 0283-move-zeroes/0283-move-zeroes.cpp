@@ -8,18 +8,15 @@ public:
         while(i<n && nums[i]!=0) i++;
         if(i==n) return;
 
-        int cntZero = 1, j=i+1;
-        while(i<n && j<n){
+        int j=i+1;
+        while(j<n){
             if(nums[j]==0){
-                cntZero++;
                 j++;
+                continue;
             }
-            else{
-                nums[i++]=nums[j++];
-            }
-        }
 
-        for(int k = n-cntZero;k<n;k++) nums[k]=0;
+            swap(nums[i++],nums[j++]);
+        }
 
         return;
 
